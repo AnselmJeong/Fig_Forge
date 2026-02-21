@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Academic Image Gen - Desktop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1132d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101322",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for desktop feel */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 h-screen overflow-hidden flex flex-col">
+<!-- Top Navigation Bar / Electron Title Bar -->
+<header class="flex items-center justify-between bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2 select-none">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+</div>
+<h1 class="text-sm font-bold tracking-tight">Academic Image Gen <span class="text-[10px] font-medium bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded ml-2 uppercase text-slate-500">v1.2.0</span></h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="flex items-center gap-4">
+<a class="text-xs font-medium hover:text-primary transition-colors" href="#">Project</a>
+<a class="text-xs font-medium hover:text-primary transition-colors" href="#">History</a>
+<a class="text-xs font-medium hover:text-primary transition-colors" href="#">Models</a>
+<a class="text-xs font-medium hover:text-primary transition-colors" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-1 border-l border-slate-200 dark:border-slate-800 pl-4">
+<button class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded">
+<span class="material-symbols-outlined text-lg">minimize</span>
+</button>
+<button class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded">
+<span class="material-symbols-outlined text-lg">crop_square</span>
+</button>
+<button class="p-1.5 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 rounded">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Pane: Input & Refinement -->
+<section class="w-1/2 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+<!-- Top Section: Academic Paragraph Input -->
+<div class="flex-1 flex flex-col p-6 min-h-0">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">description</span>
+<h2 class="text-lg font-semibold">Academic Paragraph Input</h2>
+</div>
+<button class="text-xs flex items-center gap-1 text-slate-500 hover:text-primary">
+<span class="material-symbols-outlined text-sm">delete</span> Clear
+                    </button>
+</div>
+<div class="flex-1 relative group">
+<textarea class="w-full h-full p-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none resize-none text-sm leading-relaxed transition-all" placeholder="Paste your research snippet, abstract, or complex academic paragraph here. The AI will analyze the core concepts to generate a visual representation..."></textarea>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px bg-slate-200 dark:border-slate-800 mx-6"></div>
+<!-- Bottom Section: Generated Image Prompt -->
+<div class="h-1/3 flex flex-col p-6 min-h-0">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">auto_fix_high</span>
+<h2 class="text-lg font-semibold">Generated Image Prompt</h2>
+</div>
+<div class="flex gap-2">
+<button class="p-1.5 bg-slate-100 dark:bg-slate-800 rounded hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+<button class="p-1.5 bg-slate-100 dark:bg-slate-800 rounded hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">refresh</span>
+</button>
+</div>
+</div>
+<div class="flex-1">
+<textarea class="w-full h-full p-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-sm font-mono italic resize-none outline-none" readonly="">A cinematic, hyper-realistic visualization of neural network pathways intersecting with organic cellular structures, soft volumetric lighting, deep blues and glowing cyan accents, 8k resolution, academic illustration style.</textarea>
+</div>
+</div>
+</section>
+<!-- Right Pane: Output & Controls -->
+<section class="w-1/2 flex flex-col bg-background-light dark:bg-background-dark">
+<!-- Top Section: Image Display & Tabs -->
+<div class="flex-1 flex flex-col p-6 min-h-0 overflow-hidden">
+<div class="flex items-center justify-between mb-4">
+<div class="flex bg-slate-100 dark:bg-slate-800/50 p-1 rounded-full border border-slate-200 dark:border-slate-700">
+<button class="px-5 py-1.5 text-xs font-bold rounded-full bg-primary text-white shadow-md transition-all">Image 1</button>
+<button class="px-5 py-1.5 text-xs font-semibold text-slate-500 hover:text-primary transition-colors">Image 2</button>
+<button class="px-5 py-1.5 text-xs font-semibold text-slate-500 hover:text-primary transition-colors">Image 3</button>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span> Save
+                        </button>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-sm">share</span> Export
+                        </button>
+</div>
+</div>
+<div class="flex-1 flex items-center justify-center bg-white dark:bg-slate-900 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-800 overflow-hidden relative group">
+<!-- Image Placeholder -->
+<img alt="AI generated abstract visualization of neural pathways" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700" data-alt="AI generated abstract visualization of neural pathways" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2TkjKOUhFSgoxuIF13t_AbBJ3Dh6hvUyqWsZr3nzPfWzNYsBdjAXFc8rxSG2Oy870iX9nux23fTMS7wsJFrXE5_Sk7vPP5HQet7tGGwFt_geG_bU6YtqZ8WRTZU00l_COjQ3oBA5B_DIkO7biXlKzShYTMkhTnyv-zawoLiqnBvdwuWwAZ-i6bX5ZWENw9_OIoKASPN8uBXJan-H2vjbxsB1_bXo9XO17Q9zSwEp2IJdP4pmi0p16VgtBlC4VRm9geGTXRoDdf1-X"/>
+<!-- Loading Overlay (hidden by default) -->
+<div class="absolute inset-0 bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm flex flex-col items-center justify-center hidden">
+<div class="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+<p class="mt-4 text-sm font-medium">Synthesizing Imagery (45%)...</p>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Generation Controls -->
+<div class="h-auto bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-6">
+<div class="flex items-center gap-2 mb-5">
+<span class="material-symbols-outlined text-primary text-xl">tune</span>
+<h2 class="text-md font-bold text-slate-800 dark:text-slate-100 uppercase tracking-tight">Generation Controls</h2>
+</div>
+<div class="grid grid-cols-2 gap-x-10 gap-y-6">
+<!-- Image Size -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Width</label>
+<span class="text-[11px] font-mono font-bold text-primary bg-primary/5 px-2 py-0.5 rounded">1280px</span>
+</div>
+<input class="w-full h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full appearance-none cursor-pointer accent-primary" max="2048" min="512" step="64" type="range" value="1280"/>
+<div class="flex justify-between text-[9px] font-medium text-slate-400 uppercase">
+<span>512px</span>
+<span>2048px</span>
+</div>
+</div><div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Height</label>
+<span class="text-[11px] font-mono font-bold text-primary bg-primary/5 px-2 py-0.5 rounded">768px</span>
+</div>
+<input class="w-full h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full appearance-none cursor-pointer accent-primary" max="2048" min="512" step="64" type="range" value="768"/>
+<div class="flex justify-between text-[9px] font-medium text-slate-400 uppercase">
+<span>512px</span>
+<span>2048px</span>
+</div>
+</div>
+<!-- Inference Steps -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Inference Steps</label>
+<span class="text-[11px] font-mono font-bold text-primary bg-primary/5 px-2 py-0.5 rounded">50</span>
+</div>
+<input class="w-full h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full appearance-none cursor-pointer accent-primary" max="150" min="20" type="range" value="50"/>
+<div class="flex justify-between text-[9px] font-medium text-slate-400 uppercase">
+<span>20 steps</span>
+<span>150 steps</span>
+</div>
+</div>
+<!-- Batch Count -->
+<div class="space-y-2">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block">Number of Images</label>
+<div class="flex items-center gap-3">
+<input class="w-20 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm" type="number" value="3"/>
+<p class="text-[10px] text-slate-400 leading-tight italic">Total variations to generate per run.</p>
+</div>
+</div>
+<!-- Generate Button -->
+<div class="flex items-end">
+<button class="w-full py-3.5 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold flex items-center justify-center gap-3 shadow-xl shadow-primary/30 transition-all hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]">
+<span class="material-symbols-outlined text-xl">rocket_launch</span>
+<span class="uppercase tracking-wider text-sm">Generate Visual Assets</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Status Bar -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 py-1.5 flex justify-between items-center text-[10px] font-medium text-slate-500">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span>GPU Cloud Connected: A100-80GB</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[12px]">database</span>
+<span>Model: SDXL Academic Fine-tune</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span>Latent Space: 4096-dim</span>
+<span class="flex items-center gap-1 uppercase tracking-tighter">
+<span class="material-symbols-outlined text-[12px]">speed</span> 24ms / iter
+            </span>
+</div>
+</footer>
+</body></html>
